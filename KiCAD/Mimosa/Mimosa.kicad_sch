@@ -14152,6 +14152,16 @@
 		)
 		(uuid "0557aa5a-a2ce-4c0c-82ab-6b197cf69987")
 	)
+	(label "IO36"
+		(at 187.96 265.43 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "06078a12-88b5-4e7b-8ba9-3c27fe651f01")
+	)
 	(label "EN"
 		(at 73.66 378.46 180)
 		(effects
@@ -14161,6 +14171,16 @@
 			(justify right bottom)
 		)
 		(uuid "06f67a8b-3ed1-44de-9eef-c2298dcb9f69")
+	)
+	(label "MOSI"
+		(at 85.09 306.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0772c7e8-665c-4e83-aaf0-23b0b50824a1")
 	)
 	(label "OutDAC"
 		(at 238.76 129.54 0)
@@ -14302,16 +14322,6 @@
 		)
 		(uuid "39b4e3a2-b07b-4e27-ac77-b85a36dad4fe")
 	)
-	(label "DC"
-		(at 85.09 306.07 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "40b50b12-ecde-402d-998c-eeb9f54b41c2")
-	)
 	(label "BCLK"
 		(at 49.53 257.81 0)
 		(effects
@@ -14422,6 +14432,16 @@
 		)
 		(uuid "56ceec65-ab91-42c7-9e91-41388e8d19f8")
 	)
+	(label "RST"
+		(at 82.55 306.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "590ce117-ea38-4164-904f-609915915d95")
+	)
 	(label "SD_CLK"
 		(at 49.53 275.59 0)
 		(effects
@@ -14482,16 +14502,6 @@
 		)
 		(uuid "7bd71205-f3a6-40b8-8f8a-c6dfcf89d106")
 	)
-	(label "IO37"
-		(at 210.82 262.89 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7e56c938-1a68-4a99-9d4e-6829cc6245ae")
-	)
 	(label "IO48"
 		(at 210.82 267.97 180)
 		(effects
@@ -14512,16 +14522,6 @@
 		)
 		(uuid "869c7256-a1cf-4ea7-bdea-a987e76e80d1")
 	)
-	(label "RST"
-		(at 87.63 306.07 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "89de2568-9dab-475e-af5f-3e66988b032f")
-	)
 	(label "MOSI"
 		(at 177.8 303.53 0)
 		(effects
@@ -14532,7 +14532,7 @@
 		)
 		(uuid "8b54b6f7-090d-4485-919b-a547f7e4d980")
 	)
-	(label "MOSI"
+	(label "DC"
 		(at 80.01 306.07 90)
 		(effects
 			(font
@@ -14540,7 +14540,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9928b13b-9db9-44d7-9e5a-8568e7a11fa4")
+		(uuid "971191ec-a50b-482a-baf2-eeb4e499beca")
 	)
 	(label "CS_TFT"
 		(at 77.47 306.07 90)
@@ -14592,6 +14592,26 @@
 		)
 		(uuid "a5a62196-acc0-47e4-9296-47886ab0d565")
 	)
+	(label "SCL_TFT"
+		(at 87.63 306.07 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a74437f1-a94d-4152-8c85-376bf801b7aa")
+	)
+	(label "IO37"
+		(at 187.96 267.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a7edb85a-1a84-4bb7-ae7e-405eaf4159dd")
+	)
 	(label "IO2"
 		(at 124.46 255.27 180)
 		(effects
@@ -14611,26 +14631,6 @@
 			(justify right bottom)
 		)
 		(uuid "a866f7c0-0928-431a-981b-782907b7befa")
-	)
-	(label "IO35"
-		(at 187.96 265.43 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a9e1d3e1-7256-4f1e-b648-c6189e4c5c06")
-	)
-	(label "IO36"
-		(at 187.96 267.97 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ab8680ed-3d98-4261-a4ce-e4153dc9bd38")
 	)
 	(label "FSYNC"
 		(at 49.53 260.35 0)
@@ -14662,6 +14662,16 @@
 		)
 		(uuid "b53e4342-fcbd-45a8-8f5f-4207da73acb7")
 	)
+	(label "IO35"
+		(at 210.82 262.89 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bd5005c5-bc74-493a-b21c-d1f175862768")
+	)
 	(label "CS_TFT"
 		(at 177.8 311.15 0)
 		(effects
@@ -14681,16 +14691,6 @@
 			(justify right bottom)
 		)
 		(uuid "c1e6c1a6-cfe7-4a72-8435-8f654b590942")
-	)
-	(label "SCL_TFT"
-		(at 82.55 306.07 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c1f2c0db-0555-4e5d-9f1b-7d82da3ced7e")
 	)
 	(label "MOSI"
 		(at 313.69 52.07 180)

@@ -1,0 +1,14 @@
+# Valores por defecto para el ejemplo FFT de MIMOSA
+CONFIG_IDF_TARGET="esp32s3"
+
+# Pila de la tarea principal (FFT + buffers locales)
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Tick de FreeRTOS a 1 kHz
+CONFIG_FREERTOS_HZ=1000
+
+# Frecuencia de CPU recomendada para DSP
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Registro
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

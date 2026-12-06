@@ -1,0 +1,147 @@
+menu "MIMOSA FFT example"
+
+    config FFT_N
+        int "Numero de muestras N (potencia de dos)"
+        default 1024
+        range 64 8192
+        help
+            Tamano de la FFT. Debe ser potencia de dos y no superar
+            CONFIG_DSP_MAX_FFT_SIZE. Resolucion en frecuencia: dF = Fs / N.
+
+    config SAMPLE_RATE_HZ
+        int "Frecuencia de muestreo Fs (Hz)"
+        default 16000
+        range 1 1000000
+        help
+            Frecuencia a la que se toman las N muestras. Frecuencia maxima
+            analizable (Nyquist) = Fs / 2. Debe coincidir con la Fs real
+            de la etapa de adquisicion (en MIMOSA, la marca el ADC/TAA3020
+            o la configuracion del I2S). Para audio 20 Hz..20 kHz usa Fs>40000.
+
+    choice FFT_SOURCE
+        prompt "Fuente de la senal"
+        default FFT_SOURCE_SIM
+        help
+            Que se usa PRIMERO / que fuente alimenta la FFT. Se imprime en
+            el log de arranque como FFT_SOURCE=... para no haber dudas.
+
+        config FFT_SOURCE_SIM
+            bool "Senal SINTETICA (simulada, no necesita hardware) - SE USA PRIMERO"
+            help
+                Genera N muestras por software: dos senoidales + ruido
+                opcional. Ideal para probar y aprender sin conectar nada.
+
+        config FFT_SOURCE_ADC
+            bool "ADC interno del ESP32-S3 (ADC1, entrada analogica)"
+            help
+                Captura real con el ADC1 del ESP32-S3 (GPIO1..GPIO10 en S3).
+                Entrada 0..3.3 V; respeta el acondicionamiento de MIMOSA.
+                Fs real depende del tiempo de muestreo del ADC; se asume
+                CONFIG_SAMPLE_RATE_HZ.
+
+        config FFT_SOURCE_I2S
+            bool "I2S - ADC externo (MIMOSA TAA3020 / microfono acondicionado)"
+            help
+                Captura N muestras por I2S de un ADC externo. En MIMOSA el
+                hardware tiene TAA3020 (SDOUT/BCLK/FSYNC). VERIFICA la
+                numeracion de GPIO en el esquematico de KiCAD antes de conectar.
+    endchoice
+
+    choice FFT_WINDOW
+        prompt "Funcion de ventana"
+        default FFT_WINDOW_HANN
+
+        config FFT_WINDOW_HANN
+            bool "Hann (recomendada, reduce spectral leakage)"
+        config FFT_WINDOW_HAMMING
+            bool "Hamming"
+        config FFT_WINDOW_RECT
+            bool "Rectangular (sin ventana)"
+    endchoice
+
+    config FFT_REMOVE_DC
+        bool "Eliminar componente DC (restar la media)"
+        default y
+
+    config FFT_PRINT_ALL_BINS
+        bool "Imprimir TODOS los bins (0..N/2) por UART"
+        default n
+
+    config FFT_TOP_PEAKS
+        int "Cuantos picos dominantes mostrar"
+        default 5
+        range 1 32
+
+    config FFT_PERIOD_MS
+        int "Periodo entre FFTs (ms)"
+        default 500
+        range 10 10000
+
+    # ---- Senal sintetica (solo si FFT_SOURCE=SIM) ----
+    menu "Senal sintetica (FFT_SOURCE_SIM)"
+        depends on FFT_SOURCE_SIM
+
+        config SIM_FREQ1_HZ
+            int "Frecuencia componente 1 (Hz)"
+            default 1000
+            help
+                Con Fs=16000 y N=1024, dF=15.625 Hz; 1000 Hz cae en el bin 64.
+
+        config SIM_AMP1
+            int "Amplitud componente 1 (0..100, %% de full scale)"
+            default 50
+            range 0 100
+
+        config SIM_FREQ2_HZ
+            int "Frecuencia componente 2 (Hz)"
+            default 2000
+            help
+                2000 Hz cae en el bin 128 con Fs=16000, N=1024.
+
+        config SIM_AMP2
+            int "Amplitud componente 2 (0..100, %% de full scale)"
+            default 25
+            range 0 100
+
+        config SIM_NOISE
+            bool "Anadir ruido pequeno"
+            default n
+    endmenu
+
+    # ---- ADC1 interno (solo si FFT_SOURCE=ADC) ----
+    menu "ADC1 interno ESP32-S3 (FFT_SOURCE_ADC)"
+        depends on FFT_SOURCE_ADC
+
+        config ADC_CHANNEL
+            int "Canal ADC1 (0..9 -> GPIO1..GPIO10 en ESP32-S3)"
+            default 0
+            range 0 9
+            help
+                ESP32-S3 ADC1_CH0..CH9 = GPIO1..GPIO10. No uses ADC2 (se
+                desactiva con Wi-Fi). Confirma el GPIO real en KiCAD.
+
+        config ADC_ATTEN_DB_12
+            bool "Atenuacion 12 dB (rango ~0..3.3 V)"
+            default y
+    endmenu
+
+    # ---- I2S (solo si FFT_SOURCE=I2S) ----
+    menu "I2S externo (FFT_SOURCE_I2S)"
+        depends on FFT_SOURCE_I2S
+
+        config I2S_BCLK_GPIO
+            int "GPIO BCLK (bit clock)"
+            default 4
+        config I2S_WS_GPIO
+            int "GPIO WS/FSYNC (word select / LRCK)"
+            default 5
+        config I2S_DIN_GPIO
+            int "GPIO DIN (SDOUT del ADC, entrada de datos)"
+            default 6
+        config I2S_SAMPLE_BITS
+            int "Bits por muestra I2S"
+            default 16
+            range 8 32
+    endmenu
+
+endmenu

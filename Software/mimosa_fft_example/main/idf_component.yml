@@ -1,0 +1,6 @@
+# Dependencias del componente 'main'
+dependencies:
+  # Biblioteca DSP oficial de Espressif (FFT, ventanas, tonos...).
+  # Se descarga del Component Registry la primera vez que se compila.
+  espressif/esp-dsp: "*"
+  idf: ">=5.0"
